@@ -1,6 +1,7 @@
 <?php
 
-// Site links and project content. Project order sets the home page order and the previous/next links.
+// Site links and project content. Project order sets the home page order and the previous/next links:
+// on the home page the first two and the last two show as large cards, the rest in the grid between them.
 // Slide x, y and w are percentages of the 1080x734 slide in Figma (frames on the "new porto new job" page).
 // role, type, intro, about and process are optional: a project page skips whatever is missing.
 return [
@@ -16,7 +17,6 @@ return [
             'card' => 'bg-white',
             'text' => 'text-black',
             'circle' => 'bg-frost-100',
-            'ratio' => 'aspect-[472/378]',
             'intro' => 'A shared mobile app designed for couples to organize their daily lives and preserve meaningful moments together through shared notes, events, reminders, and personalized notifications that help them stay connected and never miss important dates.',
             'role' => 'Co-initiator, Product Ideation & UI/UX Designer',
             'type' => 'Personal Product / Mobile Application',
@@ -127,7 +127,6 @@ return [
             'card' => 'bg-frost-50',
             'text' => 'text-black',
             'circle' => 'bg-frost-300',
-            'ratio' => 'aspect-[472/469]',
             'intro' => 'A redesign of Mini STESY Web, a telemetry monitoring dashboard that presents sensor information through a predefined, template-based layout.',
             'role' => 'UI/UX Designer',
             'type' => 'Existing Product Redesign',
@@ -1326,5 +1325,208 @@ return [
                 ],
             ],
         ],
+        'trainova' => [
+            'title' => 'Trainova',
+            'desc' => 'A smart fitness coaching app for personal trainers.',
+            'image' => 'assets/work/trainova.webp',
+            'card' => 'bg-white',
+            'text' => 'text-black',
+            'circle' => 'bg-frost-100',
+            'intro' => 'A fitness management app designed to help personal trainers manage clients, create workout plans, track progress, and organize training schedules.',
+            'role' => 'UI/UX Designer',
+            'type' => 'Fitness Management App',
+            'about' => [
+                [
+                    'title' => 'Background',
+                    'text' => 'Personal trainers often manage client information, workout routines, and training schedules across different tools. This can make it difficult to keep track of each client\'s progress and training activities.',
+                ],
+                [
+                    'title' => 'Problem',
+                    'text' => 'Managing multiple clients requires consistent planning, progress monitoring, and communication. Without a centralized system, trainers may struggle to organize their coaching activities efficiently.',
+                ],
+                [
+                    'title' => 'Approach',
+                    'text' => 'Designed a centralized mobile experience that simplifies client management, workout planning, progress tracking, and training schedules.',
+                ],
+                [
+                    'title' => 'Outcome',
+                    'text' => 'A trainer-focused mobile app that brings essential coaching activities into one platform, with WhatsApp reminders to support timely client communication.',
+                ],
+            ],
+            'process' => [
+                [
+                    'no' => '01',
+                    'title' => 'Product Discovery',
+                    'text' => 'Identified the needs of personal trainers in managing multiple clients and training activities.',
+                ],
+                [
+                    'no' => '02',
+                    'title' => 'User Flow',
+                    'text' => 'Mapped the key journeys for managing clients, creating workout programs, and scheduling sessions.',
+                ],
+                [
+                    'no' => '03',
+                    'title' => 'UI Design',
+                    'text' => 'Developed a clean and intuitive interface with structured information, progress indicators, and reusable components.',
+                ],
+                [
+                    'no' => '04',
+                    'title' => 'Iteration',
+                    'text' => 'Refined layouts, navigation, and visual elements to improve usability and consistency.',
+                ],
+            ],
+            'slides' => [
+                [
+                    'label' => 'Screens',
+                    'image' => 'assets/projects/trainova/slide-01.webp',
+                    'width' => 1637,
+                    'height' => 1080,
+                    'x' => 12.083,
+                    'y' => 14.85,
+                    'w' => 75.787,
+                ],
+                [
+                    'label' => 'Screens',
+                    'image' => 'assets/projects/trainova/slide-02.webp',
+                    'width' => 1637,
+                    'height' => 1080,
+                    'x' => 12.083,
+                    'y' => 14.85,
+                    'w' => 75.787,
+                ],
+                [
+                    'label' => 'Design System',
+                    'image' => 'assets/projects/trainova/slide-03.webp',
+                    'width' => 1680,
+                    'height' => 1072,
+                    'x' => 11.111,
+                    'y' => 16.076,
+                    'w' => 77.778,
+                ],
+            ],
+            'designCards' => [
+                [
+                    'label' => 'Colors',
+                    'image' => 'assets/projects/trainova/design-1.webp',
+                    'width' => 680,
+                    'height' => 680,
+                    'grow' => 340,
+                ],
+                [
+                    'label' => 'Components',
+                    'image' => 'assets/projects/trainova/design-2.webp',
+                    'width' => 1420,
+                    'height' => 680,
+                    'grow' => 710,
+                ],
+            ],
+        ],
+        'pickmate' => [
+            'title' => 'Pickmate',
+            'desc' => 'A smart warehouse picking app for efficient order fulfillment.',
+            'image' => 'assets/work/pickmate.webp',
+            'card' => 'bg-frost-50',
+            'text' => 'text-black',
+            'circle' => 'bg-frost-300',
+            'intro' => 'A mobile warehouse picking application designed to help warehouse operators manage order fulfillment more efficiently through guided picking instructions, barcode scanning, quantity verification, and issue reporting.',
+            'role' => 'UI/UX Designer',
+            'type' => 'Warehouse Management / Operations App',
+            'about' => [
+                [
+                    'title' => 'Background',
+                    'text' => 'Warehouse picking involves locating products, verifying quantities, and preparing orders for fulfillment. Managing these activities manually can lead to picking errors, delays, and difficulties tracking order progress.',
+                ],
+                [
+                    'title' => 'Problem',
+                    'text' => 'Warehouse operators need a structured way to identify product locations, verify picked items, and handle stock discrepancies while maintaining accurate order information.',
+                ],
+                [
+                    'title' => 'Approach',
+                    'text' => 'Designed a mobile picking experience with guided rack locations, barcode scanning, quantity verification, and issue reporting to support a more organized and traceable workflow.',
+                ],
+                [
+                    'title' => 'Outcome',
+                    'text' => 'A mobile warehouse picking solution that streamlines the picking process, improves item verification, and supports smoother handover from picking to packing.',
+                ],
+            ],
+            'process' => [
+                [
+                    'no' => '01',
+                    'title' => 'Workflow Analysis',
+                    'text' => 'Reviewed the warehouse picking process and identified key operational steps and user needs.',
+                ],
+                [
+                    'no' => '02',
+                    'title' => 'User Flow',
+                    'text' => 'Mapped the end-to-end picking journey, including barcode validation, stock issues, and handover.',
+                ],
+                [
+                    'no' => '03',
+                    'title' => 'UI Design',
+                    'text' => 'Designed mobile interfaces for batch management, product picking, barcode scanning, and quantity verification.',
+                ],
+                [
+                    'no' => '04',
+                    'title' => 'Prototyping & Iteration',
+                    'text' => 'Refined screen interactions and connected key workflows into an interactive prototype.',
+                ],
+            ],
+            'slides' => [
+                [
+                    'label' => 'Screens',
+                    'image' => 'assets/projects/pickmate/slide-01.webp',
+                    'width' => 1637,
+                    'height' => 1080,
+                    'x' => 12.083,
+                    'y' => 14.85,
+                    'w' => 75.787,
+                ],
+                [
+                    'label' => 'Screens',
+                    'image' => 'assets/projects/pickmate/slide-02.webp',
+                    'width' => 1637,
+                    'height' => 1080,
+                    'x' => 12.083,
+                    'y' => 14.85,
+                    'w' => 75.787,
+                ],
+                [
+                    'label' => 'Design System',
+                    'image' => 'assets/projects/pickmate/slide-03.webp',
+                    'width' => 1680,
+                    'height' => 1072,
+                    'x' => 11.111,
+                    'y' => 16.076,
+                    'w' => 77.778,
+                ],
+            ],
+            'designCards' => [
+                [
+                    'label' => 'Colors',
+                    'image' => 'assets/projects/pickmate/design-1.webp',
+                    'width' => 680,
+                    'height' => 680,
+                    'grow' => 340,
+                ],
+                [
+                    'label' => 'Components',
+                    'image' => 'assets/projects/pickmate/design-2.webp',
+                    'width' => 1420,
+                    'height' => 680,
+                    'grow' => 710,
+                ],
+            ],
+        ],
+    ],
+
+    // "App Showcase" tab: store screenshots per app, in public/assets/showcase/<key>/slide-NN.webp (600px tall).
+    // The first four show at once; the rest wait behind "Load More". With a url, the title links to the store page.
+    'showcase' => [
+        'notery' => ['title' => 'Notery', 'url' => 'https://play.google.com/store/apps/details?id=com.notery.app', 'store' => 'Google Play Store Preview', 'slides' => 7, 'width' => 338, 'card' => 'bg-white'],
+        'telemetry-app' => ['title' => 'Telemetry App', 'url' => 'https://play.google.com/store/apps/details?id=com.beacon.ministesy', 'store' => 'App Store Screenshots', 'slides' => 6, 'width' => 278, 'card' => 'bg-frost-200'],
+        'logger-configurator' => ['title' => 'Logger Configurator App', 'store' => 'Google Play Store Preview', 'slides' => 5, 'width' => 338, 'card' => 'bg-frost-50'],
+        'weather-app' => ['title' => 'Weather App', 'store' => 'Google Play Store Preview', 'slides' => 6, 'width' => 338, 'card' => 'bg-frost-200'],
+        'employee-attendance' => ['title' => 'Employee Attendance', 'url' => 'https://apps.apple.com/id/app/hris-beacon/id6779173262', 'store' => 'Google Play Store Preview', 'slides' => 6, 'width' => 338, 'card' => 'bg-white'],
+        'hidrology-app' => ['title' => 'Hidrology App', 'store' => 'Google Play Store Preview', 'slides' => 5, 'width' => 338, 'card' => 'bg-white'],
     ],
 ];

@@ -30,6 +30,16 @@
         <symbol id="chevron" viewBox="0 0 10 16">
             <path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
+        {{-- Store and slide-count icons for the home App Showcase chips (Iconify: arcticons, mdi, lucide). --}}
+        <symbol id="google-play" viewBox="0 0 48 48">
+            <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M25.027 24.052L8.765 39.885C9.285 41.65 10.945 43 12.918 43q1.245 0 2.18-.623l18.17-10.279zM40.95 20.262l-7.786-4.464l-8.137 8.254l8.24 8.046l7.788-4.36c1.35-.727 2.284-2.18 2.284-3.738c-.104-1.558-1.038-3.011-2.388-3.738ZM8.765 8.115c-.104.311-.104.727-.104 1.142v29.59c0 .415 0 .727.104 1.142l16.262-15.937zm16.262 15.937l8.137-8.254L15.202 5.623C14.58 5.208 13.75 5 12.918 5C10.945 5 9.18 6.35 8.765 8.115z"/>
+        </symbol>
+        <symbol id="apple" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47c-1.34.03-1.77-.79-3.29-.79c-1.53 0-2 .77-3.27.82c-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51c1.28-.02 2.5.87 3.29.87c.78 0 2.26-1.07 3.81-.91c.65.03 2.47.26 3.64 1.98c-.09.06-2.17 1.28-2.15 3.81c.03 3.02 2.65 4.03 2.68 4.04c-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5c.13 1.17-.34 2.35-1.04 3.19c-.69.85-1.83 1.51-2.95 1.42c-.15-1.15.41-2.35 1.05-3.11"/>
+        </symbol>
+        <symbol id="layers" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74zm7 .545l1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845"/>
+        </symbol>
         <symbol id="arrow-left" viewBox="0 0 28 28">
             <path d="M23 14H5m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>

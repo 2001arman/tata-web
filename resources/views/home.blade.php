@@ -9,8 +9,10 @@
     $allProjects = collect(config('portfolio.projects'))
         ->map(fn ($project, $slug) => $project + ['slug' => $slug])
         ->values();
+    // The first two and the last two are the large cards; the grid shows the rest.
     $featured = $allProjects->take(2)->all();
-    $projects = $allProjects->skip(2);
+    $closing = $allProjects->take(-2)->all();
+    $projects = $allProjects->slice(2, -2);
 
     $experience = [
         [
@@ -139,52 +141,100 @@
     </div>
 
     {{-- ───────────────────────── Selected work ───────────────────────── --}}
+    {{-- Two tabs: UI/UX case studies, and the store screenshots of shipped apps. Without scripts only the first shows. --}}
     <section id="projects" class="mx-auto max-w-[1080px] px-6 pt-20 pb-10">
-        {{-- The heading sits in the left column so the taller right card rises beside it,
-             and both columns bottom-align — as laid out in Figma. --}}
-        <div class="grid items-end gap-6 sm:grid-cols-2">
-            <div class="flex flex-col">
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+            <div>
                 <div data-reveal class="inline-flex w-fit items-center gap-2 rounded-full bg-azure px-5 py-2.5">
                     <svg class="size-[18px] shrink-0 fill-white" viewBox="0 0 18 18" aria-hidden="true"><use href="#star"/></svg>
                     <span class="text-sm leading-5 font-medium text-white">Projects</span>
                 </div>
                 <h2 data-reveal class="mt-5 font-display text-4xl leading-[1.1] font-bold text-black sm:text-5xl lg:text-[56px] lg:leading-[1.05]">Selected Work</h2>
-
-                <article data-reveal class="project-card group relative mt-4 flex flex-col rounded-[36px] px-[22px] pt-[46px] pb-[44px] {{ $featured[0]['card'] }}">
-                    <img src="{{ asset($featured[0]['image']) }}" alt="{{ $featured[0]['title'] }} preview"
-                         class="w-full rounded-[20px] {{ $featured[0]['ratio'] }} object-cover">
-                    <h3 class="mt-3.5 font-display text-[30px] leading-9 font-bold {{ $featured[0]['text'] }}"><a href="{{ route('projects.show', $featured[0]['slug']) }}" class="after:absolute after:inset-0">{{ $featured[0]['title'] }}</a></h3>
-                    <p class="mt-3 max-w-[300px] pr-[74px] leading-6 lg:pr-0 {{ $featured[0]['text'] }}">{{ $featured[0]['desc'] }}</p>
-                    <span class="pointer-events-none absolute right-6 bottom-6 grid transition group-hover:scale-110 size-16 place-items-center rounded-full text-black {{ $featured[0]['circle'] }}">
-                        <svg class="size-[18px]" aria-hidden="true"><use href="#arrow-out"/></svg>
-                    </span>
-                </article>
             </div>
 
-            <article data-reveal class="project-card group relative flex flex-col rounded-[36px] px-[22px] pt-[46px] pb-[44px] {{ $featured[1]['card'] }}">
-                <img src="{{ asset($featured[1]['image']) }}" alt="{{ $featured[1]['title'] }} preview"
-                     class="w-full rounded-[20px] {{ $featured[1]['ratio'] }} object-cover">
-                <h3 class="mt-3.5 font-display text-[30px] leading-9 font-bold {{ $featured[1]['text'] }}"><a href="{{ route('projects.show', $featured[1]['slug']) }}" class="after:absolute after:inset-0">{{ $featured[1]['title'] }}</a></h3>
-                <p class="mt-3 max-w-[300px] pr-[74px] leading-6 lg:pr-0 {{ $featured[1]['text'] }}">{{ $featured[1]['desc'] }}</p>
-                <span class="pointer-events-none absolute right-6 bottom-6 grid transition group-hover:scale-110 size-16 place-items-center rounded-full text-black {{ $featured[1]['circle'] }}">
-                    <svg class="size-[18px]" aria-hidden="true"><use href="#arrow-out"/></svg>
-                </span>
-            </article>
+            <div data-reveal role="tablist" aria-label="Project type" class="flex rounded-full bg-white p-1.5">
+                @foreach (['uiux' => 'UI/UX Design', 'showcase' => 'App Showcase'] as $tab => $label)
+                    <button type="button" role="tab" id="tab-{{ $tab }}" aria-controls="panel-{{ $tab }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" @unless ($loop->first) tabindex="-1" @endunless
+                            class="rounded-full px-4 py-2.5 text-[15px] leading-6 font-medium text-black transition hover:bg-frost-50 aria-selected:bg-azure aria-selected:font-bold aria-selected:text-white sm:px-5 sm:text-base">{{ $label }}</button>
+                @endforeach
+            </div>
         </div>
 
-        {{-- Nine project cards --}}
-        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($projects as $project)
-                <article data-reveal class="project-card group relative flex flex-col rounded-[24px] px-3.5 pt-7 pb-3.5 {{ $project['card'] }}">
-                    <img src="{{ asset($project['image']) }}" alt="{{ $project['title'] }} preview"
-                         class="aspect-[304/209] w-full rounded-[20px] object-cover">
-                    <h3 class="mt-2.5 max-w-[200px] font-display text-xl leading-6 font-bold {{ $project['text'] }}"><a href="{{ route('projects.show', $project['slug']) }}" class="after:absolute after:inset-0">{{ $project['title'] }}</a></h3>
-                    <p class="mt-1 max-w-[200px] text-xs leading-[18px] {{ $project['text'] }}">{{ $project['desc'] }}</p>
-                    <span class="pointer-events-none absolute right-4 bottom-3.5 grid transition group-hover:scale-110 size-[42px] place-items-center rounded-full {{ $project['circle'] }} {{ $project['text'] }}">
-                        <svg class="size-3" aria-hidden="true"><use href="#arrow-out"/></svg>
-                    </span>
-                </article>
-            @endforeach
+        <div id="panel-uiux" role="tabpanel" aria-labelledby="tab-uiux" class="mt-6">
+            <div class="grid gap-6 sm:grid-cols-2">
+                @foreach ($featured as $project)
+                    @include('partials.project-card-lg')
+                @endforeach
+            </div>
+
+            {{-- Nine project cards --}}
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($projects as $project)
+                    <article data-reveal class="project-card group relative flex flex-col rounded-[24px] px-3.5 pt-7 pb-3.5 {{ $project['card'] }}">
+                        <img src="{{ asset($project['image']) }}" alt="{{ $project['title'] }} preview"
+                             class="aspect-[304/209] w-full rounded-[20px] object-cover">
+                        <h3 class="mt-2.5 max-w-[200px] font-display text-xl leading-6 font-bold {{ $project['text'] }}"><a href="{{ route('projects.show', $project['slug']) }}" class="after:absolute after:inset-0">{{ $project['title'] }}</a></h3>
+                        <p class="mt-1 max-w-[200px] text-xs leading-[18px] {{ $project['text'] }}">{{ $project['desc'] }}</p>
+                        <span class="pointer-events-none absolute right-4 bottom-3.5 grid transition group-hover:scale-110 size-[42px] place-items-center rounded-full {{ $project['circle'] }} {{ $project['text'] }}">
+                            <svg class="size-3" aria-hidden="true"><use href="#arrow-out"/></svg>
+                        </span>
+                    </article>
+                @endforeach
+            </div>
+
+            <div class="mt-6 grid gap-6 sm:grid-cols-2">
+                @foreach ($closing as $project)
+                    @include('partials.project-card-lg')
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Each card's screenshots scroll sideways; the arrows show only when they overflow (script below). --}}
+        <div id="panel-showcase" role="tabpanel" aria-labelledby="tab-showcase" class="mt-6" hidden>
+            <div class="grid gap-6">
+                @foreach (config('portfolio.showcase') as $key => $app)
+                    <article data-reveal data-showcase @if ($loop->index >= 4) hidden data-showcase-extra tabindex="-1" @endif
+                             class="rounded-[28px] px-5 pt-6 pb-5 sm:rounded-[45px] sm:px-[30px] sm:pt-[30px] sm:pb-[29px] {{ $app['card'] }}">
+                        <h3 class="font-display text-2xl leading-none font-bold text-black sm:text-[38px]">
+                            @isset($app['url'])
+                                <a href="{{ $app['url'] }}" target="_blank" rel="noopener noreferrer">{{ $app['title'] }}<span class="sr-only"> (opens in a new tab)</span></a>
+                            @else
+                                {{ $app['title'] }}
+                            @endisset
+                        </h3>
+                        <div class="mt-1.5 flex flex-wrap gap-2 text-[10px] leading-3 font-medium text-azure">
+                            @php($chip = $app['card'] === 'bg-white' ? 'bg-frost-50' : 'bg-white')
+                            <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 {{ $chip }}">
+                                <svg class="size-2.5" aria-hidden="true"><use href="{{ str_starts_with($app['store'], 'App Store') ? '#apple' : '#google-play' }}"/></svg>{{ $app['store'] }}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 {{ $chip }}">
+                                <svg class="size-2.5" aria-hidden="true"><use href="#layers"/></svg>{{ $app['slides'] }} slides
+                            </span>
+                        </div>
+                        <div data-showcase-track class="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory scroll-px-5 justify-center-safe gap-4 overflow-x-auto px-5 sm:-mx-[30px] sm:scroll-px-[30px] sm:gap-5 sm:px-[30px]">
+                            @for ($i = 1; $i <= $app['slides']; $i++)
+                                <img src="{{ asset(sprintf('assets/showcase/%s/slide-%02d.webp', $key, $i)) }}" alt="{{ $app['title'] }} store screenshot {{ $i }} of {{ $app['slides'] }}"
+                                     width="{{ $app['width'] }}" height="600" loading="lazy" class="h-60 w-auto shrink-0 snap-start rounded-lg sm:h-[300px]">
+                            @endfor
+                        </div>
+                        <div data-showcase-nav class="mt-[18px] flex justify-center gap-3">
+                            @foreach (['prev' => 'Previous', 'next' => 'Next'] as $dir => $label)
+                                <button type="button" data-showcase-{{ $dir }} aria-label="{{ $label }} {{ $app['title'] }} screenshots"
+                                        class="grid size-10 place-items-center rounded-full bg-frost-300 text-primary transition hover:bg-azure-soft hover:text-white disabled:bg-surface disabled:text-white">
+                                    <svg class="h-3.5 w-2.5 {{ $dir === 'next' ? 'rotate-180' : '' }}" viewBox="0 0 10 16" aria-hidden="true"><use href="#chevron"/></svg>
+                                </button>
+                            @endforeach
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+
+            @if (count(config('portfolio.showcase')) > 4)
+                <button type="button" data-showcase-more class="mx-auto mt-10 flex items-center gap-2 text-base leading-6 font-semibold text-primary sm:text-xl sm:leading-7 transition hover:text-azure">
+                    Load More
+                    <svg class="h-3.5 w-2.5 -rotate-90" viewBox="0 0 10 16" aria-hidden="true"><use href="#chevron"/></svg>
+                </button>
+            @endif
         </div>
     </section>
 
@@ -304,3 +354,57 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script>
+        // Selected Work tabs, with arrow-key moves between them as the tab pattern expects.
+        const tabs = [...document.querySelectorAll('#projects [role="tab"]')];
+        const selectTab = (tab) => {
+            tabs.forEach((other) => {
+                const selected = other === tab;
+                other.setAttribute('aria-selected', selected);
+                other.tabIndex = selected ? 0 : -1;
+                document.getElementById(other.getAttribute('aria-controls')).hidden = ! selected;
+            });
+            updateShowcaseNavs();
+        };
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectTab(tab));
+            tab.addEventListener('keydown', (event) => {
+                const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+                if (! step) return;
+                const next = tabs[(index + step + tabs.length) % tabs.length];
+                next.focus();
+                selectTab(next);
+            });
+        });
+
+        // App Showcase: each card's arrows scroll its screenshots by most of a view, and hide when nothing overflows.
+        const showcases = [...document.querySelectorAll('[data-showcase]')].map((card) => {
+            const track = card.querySelector('[data-showcase-track]');
+            const prev = card.querySelector('[data-showcase-prev]');
+            const next = card.querySelector('[data-showcase-next]');
+            const update = () => {
+                const max = track.scrollWidth - track.clientWidth;
+                card.querySelector('[data-showcase-nav]').classList.toggle('invisible', max <= 1);
+                prev.disabled = track.scrollLeft <= 1;
+                next.disabled = track.scrollLeft >= max - 1;
+            };
+            prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.8, behavior: 'smooth' }));
+            next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.8, behavior: 'smooth' }));
+            track.addEventListener('scroll', update, { passive: true });
+            return update;
+        });
+        function updateShowcaseNavs() { showcases.forEach((update) => update()); }
+        window.addEventListener('resize', updateShowcaseNavs);
+        updateShowcaseNavs();
+
+        document.querySelector('[data-showcase-more]')?.addEventListener('click', (event) => {
+            const extras = document.querySelectorAll('[data-showcase-extra]');
+            extras.forEach((card) => card.hidden = false);
+            event.currentTarget.remove();
+            updateShowcaseNavs();
+            extras[0].focus(); // the button is gone, so keyboard focus moves to the first new card
+        });
+    </script>
+@endpush

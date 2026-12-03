@@ -13,7 +13,7 @@
             return $index === false ? $match[2] : '<a href="#showcase" data-carousel-goto="'.$index.'" class="font-semibold text-primary hover:text-azure">'.$match[2].'</a>';
         }, e($text));
     };
-    $sectionHeading = 'font-display text-[28px] leading-[1.2] font-bold text-azure sm:text-3xl';
+    $sectionHeading = 'font-display text-2xl leading-[1.2] font-bold text-azure sm:text-3xl';
 @endphp
 
 @section('content')
@@ -23,7 +23,7 @@
             <svg class="size-[18px] shrink-0 fill-azure" viewBox="0 0 18 18" aria-hidden="true"><use href="#star"/></svg>
             <span class="text-sm leading-5 font-medium">Projects</span>
         </div>
-        <h1 data-reveal class="mt-2 font-display text-[40px] leading-[1.05] font-bold text-ink sm:text-6xl lg:text-[72px]">{{ $project['title'] }}</h1>
+        <h1 data-reveal class="mt-2 font-display text-4xl leading-[1.05] font-bold text-ink sm:text-6xl lg:text-[72px]">{{ $project['title'] }}</h1>
 
         <div class="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
             <p data-reveal class="max-w-[480px] leading-6 text-ink">{{ $project['intro'] ?? $project['desc'] }}</p>
