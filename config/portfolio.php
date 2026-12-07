@@ -3,16 +3,32 @@
 // Site links and project content. Project order sets the home page order and the previous/next links:
 // on the home page the first two and the last two show as large cards, the rest in the grid between them.
 // Slide x, y and w are percentages of the 1080x734 slide in Figma (frames on the "new porto new job" page).
-// role, type, intro, about and process are optional: a project page skips whatever is missing.
+// role, type, intro, about, process and dribbble (the shot URL, shown as a banner) are optional: a project page skips whatever is missing.
 return [
     'email' => 'mailto:tataazkia123@gmail.com',
     'resume' => 'https://drive.google.com/file/d/1collp3ZoJiQavsHZy5sOs02avbO31qr2/view?usp=sharing',
     'linkedin' => 'https://www.linkedin.com/in/tata-azkia-azzahra/',
     'dribbble' => 'https://dribbble.com/tataazkiaazzahra',
+    // Badge label => colour classes; a project lists its badges under 'badges', shown on its home card.
+    'badges' => [
+        'Mobile App' => 'bg-tag-platform-bg text-tag-platform',
+        'Desktop App' => 'bg-tag-platform-bg text-tag-platform',
+        'Website' => 'bg-tag-platform-bg text-tag-platform',
+        'Redesign' => 'bg-tag-type-bg text-tag-type',
+        'Design Exploration' => 'bg-tag-type-bg text-tag-type',
+        'Case Study' => 'bg-tag-type-bg text-tag-type',
+        'Live' => 'bg-tag-status-bg text-tag-status',
+        'Education' => 'bg-tag-domain-bg text-tag-domain',
+        'Health & Fitness' => 'bg-tag-domain-bg text-tag-domain',
+        'IoT' => 'bg-tag-domain-bg text-tag-domain',
+        'Productivity' => 'bg-tag-domain-bg text-tag-domain',
+    ],
     'projects' => [
         'notery' => [
             'title' => 'Notery',
+            'dribbble' => 'https://dribbble.com/shots/26879391-Notery-A-Shared-Notes-App-for-Couples',
             'desc' => 'A shared app for couples to manage notes and events.',
+            'badges' => ['Mobile App', 'Live', 'Productivity'],
             'image' => 'assets/work/notery.webp',
             'card' => 'bg-white',
             'text' => 'text-black',
@@ -123,6 +139,7 @@ return [
         'telemetry-dashboard' => [
             'title' => 'Telemetry Dashboard',
             'desc' => 'A dashboard for clear, real-time IoT sensor monitoring.',
+            'badges' => ['Website', 'Redesign', 'Live'],
             'image' => 'assets/work/telemetry-dashboard.webp',
             'card' => 'bg-frost-50',
             'text' => 'text-black',
@@ -262,13 +279,14 @@ return [
         'omnichannel-inbox' => [
             'title' => 'Omnichannel Inbox',
             'desc' => 'A shared inbox for managing customer conversations.',
+            'badges' => ['Desktop App', 'Design Exploration'],
             'image' => 'assets/work/omnichannel-inbox.webp',
             'card' => 'bg-azure',
             'text' => 'text-white',
             'circle' => 'bg-azure-soft',
             'intro' => 'A shared customer support workspace concept that brings conversations from WhatsApp, Instagram DM, Email, and Live Chat into one place, created as a recruitment design challenge and personal design exploration.',
             'role' => 'UI/UX Designer',
-            'type' => 'Recruitment Design Challenge / Design Exploration',
+            'type' => 'Design Exploration',
             'about' => [
                 [
                     'title' => 'Background',
@@ -378,7 +396,9 @@ return [
         ],
         'terralith' => [
             'title' => 'Terralith',
+            'dribbble' => 'https://dribbble.com/shots/26875128-Terralith-Learning-App-for-Lithosphere-Disaster-Awareness',
             'desc' => 'A geography learning app focused on disaster risk awareness.',
+            'badges' => ['Mobile App', 'Live', 'Education'],
             'image' => 'assets/work/terralith.webp',
             'card' => 'bg-azure-soft',
             'text' => 'text-white',
@@ -493,14 +513,16 @@ return [
         ],
         'geosafe-ar' => [
             'title' => 'GeoSafe AR',
+            'dribbble' => 'https://dribbble.com/shots/26878729-GeoSafe-AR-Learning-Geological-Risks-Through-Augmented-Reality',
             'desc' => 'An AR learning concept for exploring geological hazards.',
+            'badges' => ['Mobile App', 'Case Study'],
             'image' => 'assets/work/geosafe-ar.webp',
             'card' => 'bg-azure',
             'text' => 'text-white',
             'circle' => 'bg-azure-soft',
             'intro' => 'An augmented reality learning concept for exploring earthquakes, tsunamis, and volcanic eruptions, developed as a personal design exploration for a recruitment process.',
             'role' => 'Product Ideation & UI/UX Designer',
-            'type' => 'Recruitment Design Challenge / Personal Exploration',
+            'type' => 'Personal Exploration',
             'about' => [
                 [
                     'title' => 'Background',
@@ -629,6 +651,7 @@ return [
         'telemetry-app' => [
             'title' => 'Telemetry App',
             'desc' => 'A mobile app for monitoring sensor data and device status in real time.',
+            'badges' => ['Mobile App', 'Redesign', 'Live'],
             'image' => 'assets/work/telemetry-app.webp',
             'card' => 'bg-frost-50',
             'text' => 'text-black',
@@ -759,6 +782,7 @@ return [
         'iot-dam-monitoring' => [
             'title' => 'iOT Dam Monitoring',
             'desc' => 'A dashboard for clear, real-time IoT sensor monitoring.',
+            'badges' => ['Website', 'Redesign'],
             'image' => 'assets/work/iot-dam-monitoring.webp',
             'card' => 'bg-white',
             'text' => 'text-black',
@@ -888,7 +912,9 @@ return [
         ],
         'jsdt-apps' => [
             'title' => 'JSDT Apps',
+            'dribbble' => 'https://dribbble.com/shots/26854303-JSDT-Apps-Mobile-Learning-Platform-for-IEB-Students',
             'desc' => 'A mobile learning platform helping IEB students prepare for exams.',
+            'badges' => ['Mobile App', 'Live'],
             'image' => 'assets/work/jsdt-apps.webp',
             'card' => 'bg-frost-50',
             'text' => 'text-black',
@@ -992,6 +1018,7 @@ return [
         'dam-monitoring-app' => [
             'title' => 'Dam Monitoring App',
             'desc' => 'A mobile app for monitoring sensor data and device status in real time.',
+            'badges' => ['Mobile App', 'Redesign'],
             'image' => 'assets/work/dam-monitoring-app.webp',
             'card' => 'bg-azure-soft',
             'text' => 'text-white',
@@ -1103,7 +1130,9 @@ return [
         ],
         'register-apps' => [
             'title' => 'Register Apps',
+            'dribbble' => 'https://dribbble.com/shots/26854204-Register-App-Mobile-Attendance-System-for-Educators',
             'desc' => 'An AR learning concept for exploring geological hazards.',
+            'badges' => ['Mobile App', 'Live'],
             'image' => 'assets/work/register-apps.webp',
             'card' => 'bg-azure',
             'text' => 'text-white',
@@ -1207,6 +1236,7 @@ return [
         'deformation-dashboard' => [
             'title' => 'Deformation Dashboard',
             'desc' => 'A dashboard for clear, real-time IoT sensor monitoring.',
+            'badges' => ['Website', 'Redesign', 'IoT'],
             'image' => 'assets/work/deformation-dashboard.webp',
             'card' => 'bg-azure-soft',
             'text' => 'text-white',
@@ -1327,7 +1357,9 @@ return [
         ],
         'trainova' => [
             'title' => 'Trainova',
+            'dribbble' => 'https://dribbble.com/shots/27944517--Trainova-Fitness-Trainer-Management-App',
             'desc' => 'A smart fitness coaching app for personal trainers.',
+            'badges' => ['Mobile App', 'Case Study'],
             'image' => 'assets/work/trainova.webp',
             'card' => 'bg-white',
             'text' => 'text-black',
@@ -1424,6 +1456,7 @@ return [
         'pickmate' => [
             'title' => 'Pickmate',
             'desc' => 'A smart warehouse picking app for efficient order fulfillment.',
+            'badges' => ['Mobile App', 'Case Study'],
             'image' => 'assets/work/pickmate.webp',
             'card' => 'bg-frost-50',
             'text' => 'text-black',

@@ -28,7 +28,7 @@
             'desc' => 'Leading end-to-end product design for Notery, a shared note-taking app for couples. Designed core features, user journeys, and a scalable design system, helping shape a product that has reached 2,000+ downloads and hundreds of daily active users.',
         ],
         [
-            'date' => 'Nov 2024 - Dec 2024',
+            'date' => 'Nov 2024 - Dec 2025',
             'role' => 'Mobile UI/UX Designer',
             'company' => 'Upwork',
             'desc' => 'Designed mobile app experiences across 10+ client projects, from user flows and wireframes to high-fidelity prototypes. Simplified navigation and reduced interaction steps by up to 25%, maintaining 95%+ client satisfaction through iterative design and collaboration.',
@@ -173,8 +173,9 @@
                     <article data-reveal class="project-card group relative flex flex-col rounded-[24px] px-3.5 pt-7 pb-3.5 {{ $project['card'] }}">
                         <img src="{{ asset($project['image']) }}" alt="{{ $project['title'] }} preview"
                              class="aspect-[304/209] w-full rounded-[20px] object-cover">
-                        <h3 class="mt-2.5 max-w-[200px] font-display text-xl leading-6 font-bold {{ $project['text'] }}"><a href="{{ route('projects.show', $project['slug']) }}" class="after:absolute after:inset-0">{{ $project['title'] }}</a></h3>
-                        <p class="mt-1 max-w-[200px] text-xs leading-[18px] {{ $project['text'] }}">{{ $project['desc'] }}</p>
+                        @include('partials.project-badges', ['class' => 'mt-2.5'])
+                        <h3 class="{{ empty($project['badges']) ? 'mt-2.5' : 'mt-1' }} max-w-[200px] font-display text-xl leading-6 font-bold {{ $project['text'] }}"><a href="{{ route('projects.show', $project['slug']) }}" class="after:absolute after:inset-0">{{ $project['title'] }}</a></h3>
+                        <p class="mt-1 line-clamp-2 max-w-[230px] text-xs leading-[18px] {{ $project['text'] }}">{{ $project['desc'] }}</p>
                         <span class="pointer-events-none absolute right-4 bottom-3.5 grid transition group-hover:scale-110 size-[42px] place-items-center rounded-full {{ $project['circle'] }} {{ $project['text'] }}">
                             <svg class="size-3" aria-hidden="true"><use href="#arrow-out"/></svg>
                         </span>

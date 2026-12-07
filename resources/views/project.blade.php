@@ -147,6 +147,29 @@
         </section>
     @endisset
 
+    {{-- ───────────────────────── Dribbble shot ───────────────────────── --}}
+    @isset($project['dribbble'])
+        <aside data-reveal aria-label="Dribbble" class="mx-auto max-w-[1080px] px-6 pt-12 lg:pt-14">
+            <div class="relative flex flex-col gap-5 overflow-hidden rounded-[25px] bg-dribbble-pale p-6 sm:flex-row sm:items-center sm:justify-between lg:p-[38px]">
+                <svg class="pointer-events-none absolute -top-9 -right-20 size-[251px] text-dribbble-light/10 sm:right-[195px]" aria-hidden="true"><use href="#dribbble-filled"/></svg>
+                <div class="relative flex items-start gap-3 sm:items-center">
+                    <span class="grid size-[52px] shrink-0 place-items-center rounded-[10px] bg-dribbble text-white">
+                        <svg class="size-[30px]" aria-hidden="true"><use href="#dribbble"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="font-display text-2xl leading-none font-bold text-primary sm:text-[30px]">Want to Explore More?</h2>
+                        <p class="mt-1.5 text-sm leading-5 text-ink sm:text-base sm:leading-5">Discover more details and design explorations of this project on Dribbble.</p>
+                    </div>
+                </div>
+                <a href="{{ $project['dribbble'] }}" target="_blank" rel="noopener noreferrer"
+                   class="relative inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-dribbble px-[22px] py-2 leading-[25px] font-bold text-white transition hover:brightness-95 sm:self-auto">
+                    Explore on Dribbble<span class="sr-only"> (opens in a new tab)</span>
+                    <svg class="size-[22px]" aria-hidden="true"><use href="#arrow-out"/></svg>
+                </a>
+            </div>
+        </aside>
+    @endisset
+
     {{-- ───────────────────────── Previous and next project ───────────────────────── --}}
     <nav data-reveal aria-label="More projects" class="mx-auto max-w-[1080px] px-6 pt-12 lg:pt-14">
         <div class="flex flex-col gap-5 rounded-[20px] bg-frost-300 p-6 sm:flex-row sm:items-center sm:justify-between lg:px-[30px] lg:py-[30px]">

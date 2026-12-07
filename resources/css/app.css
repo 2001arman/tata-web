@@ -32,6 +32,21 @@
     --color-ink-muted: #404040;
     --color-surface: #efefef;
 
+    /* Project card badges, one colour pair per group (Figma frame 485:2214) */
+    --color-tag-platform: #0088ff;
+    --color-tag-platform-bg: #deecff;
+    --color-tag-type: #7337bb;
+    --color-tag-type-bg: #efe2fe;
+    --color-tag-status: #008927;
+    --color-tag-status-bg: #d9f3e1;
+    --color-tag-domain: #ec8a00;
+    --color-tag-domain-bg: #ffebce;
+
+    /* Dribbble banner on project pages */
+    --color-dribbble: #ec5c8e;
+    --color-dribbble-light: #ffabe7;
+    --color-dribbble-pale: #f9f1fd;
+
     /* Skill-pill icon blues */
     --color-bright-200: #a9dcff;
     --color-bright-300: #72c4fc;
